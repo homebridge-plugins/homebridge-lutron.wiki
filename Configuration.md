@@ -27,7 +27,9 @@ Add the following to your configuration file inside the `platforms` array.
 | Setting | Type | Default | Explanation |
 | --- | :---: | :---: | --- |
 | `filterPico` | `boolean` | - | Exclude Pico remotes that are associated with devices directly or in the Lutron app |
-| `clickSpeed` | `string` | - | Double- and long-press speed |
+| `clickSpeedDouble` | `string` | - | How long a Pico waits for a second press before treating it as a single press. |
+| `clickSpeedLong` | `string` | - | How long a Pico button must be held before it counts as a long press. |
 | `excludedDeviceTypes` | `array` | `[]` | Selected device types will not be registered by this plugin in either HAP or Matter mode. |
 | `logLevel` | `string` | `normal` | Controls which plugin log levels are emitted. 'Normal' is the default and what most users want — info is reserved for one-time lifecycle events, per-event noise is at debug. 'Quiet' suppresses info; 'Errors only' suppresses info AND warn. Homebridge's global debug toggle is not affected by this setting. |
 | `buttonPressLogging` | `string` | `info` | How verbose to be about button-press events specifically. 'Info' is the default so presses are visible in normal logs. Use 'Debug' to show presses only with global Homebridge debug enabled. Use 'Silent' to drop them entirely. |
+| `matterAllowNonCompliantSinglePress` | `boolean` | `false` | Advanced. Hides double and long press from the Home app, giving a simpler tile. This deliberately breaks the Matter specification, and some controllers may then refuse to register your Pico remotes at all. Leave off unless you specifically want the simpler tile. You must re-pair the bridge for a change here to take effect. |
