@@ -22,6 +22,7 @@ This means the plugin has not been paired with a bridge yet, so it stops.
 - Check the device works in the Lutron app first - the plugin can only see devices the bridge already knows about.
 - If you excluded device types under `options`, make sure the device you expect is not being filtered out.
 - Pico remotes only appear if they are not filtered - see the `filterPico` option.
+- Device types that are not on the supported list are skipped. Turn on **Homebridge Debug Mode** to see `Device type ... not supported by this plugin` in the log.
 
 ## Getting More Help
 
